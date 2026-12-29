@@ -640,6 +640,9 @@
   document.querySelectorAll(".deals-title").forEach(t => { if (!t.nextElementSibling || !t.nextElementSibling.classList.contains("deal")) t.remove(); });
   const offer = document.querySelector(".offer");
   if (offer && !offer.querySelector(".offer-main")) { if (offer.querySelector(".deal")) offer.style.gridTemplateColumns = "1fr"; else offer.remove(); }
+  // No deals to show: the sale banner takes the full width
+  const dealsBox = document.querySelector(".deals");
+  if (dealsBox && !dealsBox.querySelector(".deal")) { dealsBox.remove(); if (offer) offer.style.gridTemplateColumns = "1fr"; }
 
   // Sound toggle for the brand film
   const v = document.getElementById("introVideo"), b = document.getElementById("soundBtn"), ic = document.getElementById("soundIcon");
